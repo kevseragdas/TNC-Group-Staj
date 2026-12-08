@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Backend API tasarımı",
+    "description": "TaskFlow için endpoint listesini ve veri modelini hazırla",
+    "status": "completed",
+    "priority": "high",
+    "assignee": "musa",
+    "project": "TaskFlow",
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-04T15:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Logger middleware yaz",
+    "description": "Tüm istekleri method, endpoint ve zaman damgasıyla logla",
+    "status": "in-progress",
+    "priority": "medium",
+    "assignee": "kevser",
+    "project": "TaskFlow",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-12-02T10:15:00.000Z",
+    "updatedAt": "2026-12-02T10:15:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Postman testlerini hazırla",
+    "description": "CRUD endpointleri için test koleksiyonu oluştur",
+    "status": "pending",
+    "priority": "low",
+    "assignee": "musa",
+    "project": "TaskFlow",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-12-03T08:45:00.000Z",
+    "updatedAt": "2026-12-03T08:45:00.000Z"
+  }
+]
