@@ -1,4 +1,3 @@
-// Sunucuyu başlatan giriş dosyası
 const app = require('./app');
 
 const PORT = process.env.PORT || 3000;

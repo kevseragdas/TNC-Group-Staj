@@ -1,4 +1,3 @@
-// /reports altındaki raporlama endpoint'leri
 const express = require('express');
 const controller = require('../controllers/reportController');
 

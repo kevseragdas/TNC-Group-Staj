@@ -1,18 +1,13 @@
-// Görev (Task) işlemlerinin iş mantığı - CRUD + filtreleme/arama/sayfalama
 const { readTasks, writeTasks, nextId } = require('../data/db');
 
 const SORTABLE_FIELDS = ['id', 'title', 'priority', 'status', 'createdAt', 'updatedAt', 'dueDate'];
 const PRIORITY_ORDER = { low: 1, medium: 2, high: 3 };
 
-// Yardımcı: URL'deki id'yi sayıya çevirip görevi bulur
 function findTaskIndex(tasks, idParam) {
   const id = Number(idParam);
   return tasks.findIndex((t) => t.id === id);
 }
 
-// ---------------------------------------------------------------
-// 1) GÖREV EKLEME  -  POST /tasks
-// ---------------------------------------------------------------
 function createTask(req, res) {
   const tasks = readTasks();
   const now = new Date().toISOString();
@@ -36,21 +31,15 @@ function createTask(req, res) {
   res.status(201).json({ success: true, message: 'Görev oluşturuldu.', data: newTask });
 }
 
-// ---------------------------------------------------------------
-// 2) GÖREV LİSTELEME  -  GET /tasks
-//    İsteğe bağlı: ?status= &priority= &assignee= &project= &sort= &order= &page= &limit=
-// ---------------------------------------------------------------
 function getAllTasks(req, res) {
   let tasks = readTasks();
   const { status, priority, assignee, project, sort, order, page, limit } = req.query;
 
-  // Filtreleme
   if (status) tasks = tasks.filter((t) => t.status === status);
   if (priority) tasks = tasks.filter((t) => t.priority === priority);
   if (assignee) tasks = tasks.filter((t) => t.assignee.toLowerCase() === assignee.toLowerCase());
   if (project) tasks = tasks.filter((t) => (t.project || '').toLowerCase() === project.toLowerCase());
 
-  // Sıralama  (örn. ?sort=createdAt&order=desc)
   if (sort) {
     if (!SORTABLE_FIELDS.includes(sort)) {
       return res.status(400).json({
@@ -75,7 +64,6 @@ function getAllTasks(req, res) {
 
   const total = tasks.length;
 
-  // Sayfalama  (örn. ?page=1&limit=10)
   if (page || limit) {
     const pageNum = Math.max(parseInt(page, 10) || 1, 1);
     const limitNum = Math.max(parseInt(limit, 10) || 10, 1);
@@ -95,9 +83,6 @@ function getAllTasks(req, res) {
   res.json({ success: true, count: total, data: tasks });
 }
 
-// ---------------------------------------------------------------
-// 3) GÖREV DETAYI  -  GET /tasks/:id
-// ---------------------------------------------------------------
 function getTaskById(req, res) {
   const tasks = readTasks();
   const index = findTaskIndex(tasks, req.params.id);
@@ -108,9 +93,6 @@ function getTaskById(req, res) {
   res.json({ success: true, data: tasks[index] });
 }
 
-// ---------------------------------------------------------------
-// 4) GÖREV GÜNCELLEME  -  PUT /tasks/:id  (gönderilen alanlar güncellenir)
-// ---------------------------------------------------------------
 function updateTask(req, res) {
   const tasks = readTasks();
   const index = findTaskIndex(tasks, req.params.id);
@@ -119,7 +101,6 @@ function updateTask(req, res) {
     return res.status(404).json({ success: false, message: `${req.params.id} id'li görev bulunamadı.` });
   }
 
-  // Sadece izin verilen alanlar güncellenebilir (id, createdAt değiştirilemez)
   const allowed = ['title', 'description', 'status', 'priority', 'assignee', 'project', 'dueDate'];
   const updates = {};
   for (const key of allowed) {
@@ -132,9 +113,6 @@ function updateTask(req, res) {
   res.json({ success: true, message: 'Görev güncellendi.', data: tasks[index] });
 }
 
-// ---------------------------------------------------------------
-// 5) GÖREV SİLME  -  DELETE /tasks/:id
-// ---------------------------------------------------------------
 function deleteTask(req, res) {
   const tasks = readTasks();
   const index = findTaskIndex(tasks, req.params.id);
@@ -149,9 +127,6 @@ function deleteTask(req, res) {
   res.json({ success: true, message: 'Görev silindi.', data: deleted });
 }
 
-// ---------------------------------------------------------------
-// EK: GÖREV ARAMA  -  GET /tasks/search?keyword=backend
-// ---------------------------------------------------------------
 function searchTasks(req, res) {
   const keyword = (req.query.keyword || '').trim().toLowerCase();
   if (!keyword) {
@@ -164,9 +139,6 @@ function searchTasks(req, res) {
   res.json({ success: true, count: results.length, data: results });
 }
 
-// ---------------------------------------------------------------
-// EK: KULLANICI BAZLI LİSTELEME  -  GET /tasks/assignee/:name
-// ---------------------------------------------------------------
 function getTasksByAssignee(req, res) {
   const name = req.params.name.toLowerCase();
   const results = readTasks().filter((t) => t.assignee.toLowerCase() === name);

@@ -1,6 +1,3 @@
-// Logger Middleware (ZORUNLU)
-// Her API isteğinin method, endpoint ve zaman damgasını
-// hem konsola hem de logs/requests.log dosyasına kaydeder.
 const fs = require('fs');
 const path = require('path');
 
@@ -15,7 +12,6 @@ function logger(req, res, next) {
   const start = Date.now();
   const timestamp = new Date().toISOString();
 
-  // Yanıt gönderildiğinde durum kodu ve süreyle birlikte logla
   res.on('finish', () => {
     const duration = Date.now() - start;
     const line = `[${timestamp}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${duration}ms)`;
