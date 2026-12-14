@@ -2,6 +2,8 @@
 
 ReactJS, TypeScript ve Tailwind CSS ile geliştirilmiş, ekip görevlerini yönetmeye yarayan bir **görev takip uygulaması**. TODO App mantığı üzerine kurulmuştur; veriler tarayıcının **LocalStorage** alanında saklanır, böylece sayfa yenilense bile kaybolmaz.
 
+**Canlı Demo:** https://kevser-taskflow.netlify.app
+
 ![TaskFlow Ana Ekran](screenshots/taskflow-anasayfa.png)
 
 ## Özellikler
